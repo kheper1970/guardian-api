@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import urllib.request, json
-BASE = "https://fraser-intimate-strips-none.trycloudflare.com"
+BASE = "https://revenue-terminals-plates-dont.trycloudflare.com"
 for ep in ["/", "/status", "/health", "/latest", "/earthquakes", "/volcanoes", "/space-weather", "/asteroids", "/tsunami", "/briefing"]:
     try:
         with urllib.request.urlopen(f"{BASE}{ep}", timeout=10) as r:

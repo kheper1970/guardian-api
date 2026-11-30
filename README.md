@@ -22,10 +22,10 @@ Guardian continuously collects data from USGS, NOAA, NASA, WHO, GDACS, ReliefWeb
 ## Quick Start
 
 ```bash
-curl https://fraser-intimate-strips-none.trycloudflare.com/status
-curl https://fraser-intimate-strips-none.trycloudflare.com/earthquakes
-curl https://fraser-intimate-strips-none.trycloudflare.com/space-weather
-curl https://fraser-intimate-strips-none.trycloudflare.com/latest
+curl https://revenue-terminals-plates-dont.trycloudflare.com/status
+curl https://revenue-terminals-plates-dont.trycloudflare.com/earthquakes
+curl https://revenue-terminals-plates-dont.trycloudflare.com/space-weather
+curl https://revenue-terminals-plates-dont.trycloudflare.com/latest
 ```
 
 ## Data Sources

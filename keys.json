@@ -1,0 +1,10 @@
+{
+  "guardian-c59bf720d143998e12d629850743c3ec": {
+    "name": "test-key",
+    "tier": "free",
+    "rate_limit": 100,
+    "created": "2026-11-30T13:49:32Z",
+    "usage": 0,
+    "active": true
+  }
+}
