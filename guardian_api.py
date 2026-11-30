@@ -6,6 +6,12 @@ from datetime import datetime, timezone
 GUARDIAN_DATA = Path.home() / "dev/guardian/data"
 GUARDIAN_REPORTS = Path.home() / "dev/guardian/reports"
 PORT = 8765
+KEYS_FILE = Path.home() / "dev/guardian-api/keys.json"
+
+def load_keys():
+    if KEYS_FILE.exists():
+        return json.loads(KEYS_FILE.read_text())
+    return {}
 
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, format, *args): pass
@@ -26,11 +32,14 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path.rstrip("/")
         if path in ("", "/"):
-            self._j({"service":"Guardian API","version":"1.0.0","endpoints":["/latest","/briefing","/earthquakes","/volcanoes","/space-weather","/asteroids","/tsunami","/health","/status"],"description":"Automated global risk monitoring data from public feeds"})
+            self._j({"service":"Guardian API","version":"1.1.0","endpoints":["/latest","/briefing","/earthquakes","/volcanoes","/space-weather","/asteroids","/tsunami","/keys","/health","/status"],"description":"Automated global risk monitoring data from public feeds"})
         elif path == "/status":
-            self._j({"status":"operational","timestamp":datetime.now(timezone.utc).isoformat()})
+            self._j({"status":"operational","timestamp":datetime.now(timezone.utc).isoformat(),"version":"1.1.0"})
         elif path == "/health":
             self._j({"status":"ok","timestamp":datetime.now(timezone.utc).isoformat()})
+        elif path == "/keys":
+            keys = load_keys()
+            self._j({"count":len(keys),"keys":{k:{"name":v["name"],"tier":v["tier"],"usage":v["usage"],"active":v["active"]} for k,v in keys.items()}})
         elif path == "/briefing":
             briefings = sorted(GUARDIAN_REPORTS.glob("briefing_*.md"), reverse=True)
             if briefings:
@@ -62,7 +71,7 @@ class H(http.server.BaseHTTPRequestHandler):
 
 def main():
     server = http.server.HTTPServer(("0.0.0.0", PORT), H)
-    print(f"Guardian API running on port {PORT}")
+    print(f"Guardian API v1.1.0 running on port {PORT}")
     server.serve_forever()
 
 if __name__ == "__main__":
