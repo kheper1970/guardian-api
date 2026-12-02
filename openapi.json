@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Guardian API",
+    "description": "Real-time global risk monitoring: earthquakes, volcanoes, space weather, asteroids, tsunami. Data from USGS, NOAA, NASA, GDACS, WHO. Free, no signup.",
+    "version": "1.2.0",
+    "contact": {"name": "Kheper", "url": "https://github.com/kheper1970", "email": "kheper1970@euploading.com"},
+    "license": {"name": "MIT", "url": "https://opensource.org/licenses/MIT"}
+  },
+  "servers": [{"url": "https://meditation-idol-classical-dosage.trycloudflare.com"}],
+  "tags": [
+    {"name": "Status"},
+    {"name": "Earthquakes"},
+    {"name": "Volcanoes"},
+    {"name": "Space Weather"},
+    {"name": "Asteroids"},
+    {"name": "Tsunami"},
+    {"name": "Briefing"}
+  ],
+  "paths": {
+    "/status": {"get": {"tags": ["Status"], "summary": "Service status", "responses": {"200": {"description": "OK"}}}},
+    "/health": {"get": {"tags": ["Status"], "summary": "Health check", "responses": {"200": {"description": "OK"}}}},
+    "/earthquakes": {"get": {"tags": ["Earthquakes"], "summary": "Recent earthquakes (USGS)", "responses": {"200": {"description": "List of earthquakes"}}}},
+    "/volcanoes": {"get": {"tags": ["Volcanoes"], "summary": "Volcanic activity (USGS)", "responses": {"200": {"description": "List of volcanic events"}}}},
+    "/space-weather": {"get": {"tags": ["Space Weather"], "summary": "Space weather (NOAA/SWPC)", "responses": {"200": {"description": "Space weather data"}}}},
+    "/asteroids": {"get": {"tags": ["Asteroids"], "summary": "Near-Earth asteroids (NASA CNEOS)", "responses": {"200": {"description": "Asteroid data"}}}},
+    "/tsunami": {"get": {"tags": ["Tsunami"], "summary": "Tsunami warnings (NOAA)", "responses": {"200": {"description": "Tsunami data"}}}},
+    "/briefing": {"get": {"tags": ["Briefing"], "summary": "Latest risk briefing (Markdown)", "responses": {"200": {"description": "Markdown briefing"}}}},
+    "/latest": {"get": {"tags": ["Status"], "summary": "Latest full snapshot", "responses": {"200": {"description": "Full snapshot"}}}}
+  }
+}
