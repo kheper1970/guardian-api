@@ -20,17 +20,17 @@ Real-time global risk monitoring JSON API. Free. No signup required.
 ## Quick Start
 
 ```bash
-curl https://meditation-idol-classical-dosage.trycloudflare.com/status
-curl https://meditation-idol-classical-dosage.trycloudflare.com/earthquakes | jq '.data[0]'
-curl https://meditation-idol-classical-dosage.trycloudflare.com/space-weather
-curl https://meditation-idol-classical-dosage.trycloudflare.com/latest
+curl https://still-examined-glossary-offers.trycloudflare.com/status
+curl https://still-examined-glossary-offers.trycloudflare.com/earthquakes | jq '.data[0]'
+curl https://still-examined-glossary-offers.trycloudflare.com/space-weather
+curl https://still-examined-glossary-offers.trycloudflare.com/latest
 ```
 
 ## Python
 
 ```python
 import requests
-r = requests.get("https://meditation-idol-classical-dosage.trycloudflare.com/earthquakes")
+r = requests.get("https://still-examined-glossary-offers.trycloudflare.com/earthquakes")
 for q in r.json()["data"][:5]:
     print(f"M{q['mag']} {q['place']}")
 ```
