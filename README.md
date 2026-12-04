@@ -20,17 +20,17 @@ Real-time global risk monitoring JSON API. Free. No signup required.
 ## Quick Start
 
 ```bash
-curl https://still-examined-glossary-offers.trycloudflare.com/status
-curl https://still-examined-glossary-offers.trycloudflare.com/earthquakes | jq '.data[0]'
-curl https://still-examined-glossary-offers.trycloudflare.com/space-weather
-curl https://still-examined-glossary-offers.trycloudflare.com/latest
+curl https://meetings-crops-use-executives.trycloudflare.com/status
+curl https://meetings-crops-use-executives.trycloudflare.com/earthquakes | jq '.data[0]'
+curl https://meetings-crops-use-executives.trycloudflare.com/space-weather
+curl https://meetings-crops-use-executives.trycloudflare.com/latest
 ```
 
 ## Python
 
 ```python
 import requests
-r = requests.get("https://still-examined-glossary-offers.trycloudflare.com/earthquakes")
+r = requests.get("https://meetings-crops-use-executives.trycloudflare.com/earthquakes")
 for q in r.json()["data"][:5]:
     print(f"M{q['mag']} {q['place']}")
 ```
